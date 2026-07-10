@@ -1,0 +1,43 @@
+body{
+  padding: 0px;
+  margin: 0px;
+}
+.nav{
+  background-color: green ;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  padding: 0.5em;
+  align-items: center;
+}
+
+.nav > .nav_list{
+display: flex;
+list-style: none;
+}
+
+
+.nav > .nav_list>li{
+padding: 0 1em;
+}
+
+.product_container{
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr 1fr;
+  
+ 
+}
+.container{
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+}
+
+
+
+.card > img{
+  width: 200px;
+  height: 200px;
+}
