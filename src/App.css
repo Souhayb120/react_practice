@@ -23,7 +23,7 @@ padding: 0 1em;
 
 .product_container{
   display: grid;
-  gap: 1.5rem;
+  gap: 1rem;
   grid-template-columns: 1fr 1fr 1fr;
   
  
@@ -35,9 +35,23 @@ padding: 0 1em;
 
 }
 
-
-
 .card > img{
   width: 200px;
   height: 200px;
+}
+
+.nav {
+  margin-bottom: 1rem;
+}
+
+.pannier {
+  border: 2px solid black;
+  background-color: antiquewhite;
+  padding: 20px;
+  color: black;
+}
+
+.app {
+  display: flex;
+  align-items: center;
 }
