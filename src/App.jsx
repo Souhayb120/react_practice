@@ -2,7 +2,13 @@ import { useState } from "react";
 import "./App.css";
 import ProductList from "./components/ProductList";
 import Cart from "./components/Cart";
+import Home from "./pages/Home";
 import Header from "./components/Header";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+import AddProduct from "./pages/AddProduct";
+import PageNotFound from "./pages/PageNotFound";
+
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -13,7 +19,7 @@ function App() {
       const itemExists = prevCart.find((item) => item.id === product.id);
       if (itemExists) {
         return prevCart.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
+          item.id === product.id ? { ...item, qty: item.qty + 1 , price: item.price} : item,
         );
       }
       return [...prevCart, { ...product, qty: 1 }];
@@ -27,15 +33,17 @@ function App() {
     });
   };
 
-  console.log(cart)
+  
   return (
-    <>
-      <Header/>
-      <div className="app">
-      <ProductList onAddToCart={onAddToCart} />
-      <Cart cart={cart} onRemoveFromCart={onRemoveFromCart}/>
-      </div>
-    </>
+      <Routes>
+      <Route path="/" element={<Home onAddToCart={onAddToCart} onRemoveFromCart={onRemoveFromCart} cart={cart} />} />
+      <Route path="/AddProduct" element={<AddProduct />} />
+      {/* <Route path="/blogs" element={<BlogList />} />
+      <Route path="/blogs/:id" element={<BlogPost />} /> */}
+      <Route path="*" element={<PageNotFound />} />
+    </Routes>
+     
+  
   );
 }
 

@@ -55,3 +55,8 @@ padding: 0 1em;
   display: flex;
   align-items: center;
 }
+
+.category{
+  display: flex;
+  justify-content: space-between;
+}
